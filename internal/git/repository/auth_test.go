@@ -21,8 +21,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Gill80/git2consul-sync/config/mock"
-	"github.com/Gill80/git2consul-sync/repository/mocks"
+	"github.com/Gill80/git2consul-sync/internal/config/config/mock"
+	"github.com/Gill80/git2consul-sync/internal/git/repository/mocks"
 	"github.com/go-git/go-git/v5/plumbing/transport/http"
 	"github.com/go-git/go-git/v5/plumbing/transport/ssh"
 	"github.com/stretchr/testify/assert"

@@ -17,7 +17,7 @@ limitations under the License.
 package repository
 
 import (
-	"github.com/Gill80/git2consul-sync/config"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
 	"github.com/go-git/go-git/v5/plumbing/transport"
 	"github.com/go-git/go-git/v5/plumbing/transport/http"
 	"github.com/go-git/go-git/v5/plumbing/transport/ssh"

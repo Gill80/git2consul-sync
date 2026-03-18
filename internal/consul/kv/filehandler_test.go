@@ -25,7 +25,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 	"github.com/stretchr/testify/assert"
 	yaml "gopkg.in/yaml.v3"
 )

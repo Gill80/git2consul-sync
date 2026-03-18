@@ -17,12 +17,13 @@ limitations under the License.
 package kv
 
 import (
+	"fmt"
 	"io/ioutil"
 	"path/filepath"
 	"strconv"
 	"strings"
 
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 	"gopkg.in/yaml.v3"
 )
 
@@ -150,39 +151,75 @@ func (f *YAMLFile) GetPath() string {
 
 func entriesToKV(node map[interface{}]interface{}) map[string][]byte {
 	keys := make(map[string][]byte)
-	for key, value := range node {
-		switch value.(type) {
+
+	var walk func(prefix string, value interface{})
+	walk = func(prefix string, value interface{}) {
+		switch v := value.(type) {
+		case nil:
+			return
 		case string:
-			keys[key.(string)] = []byte(value.(string))
+			keys[prefix] = []byte(v)
 		case int:
-			keys[key.(string)] = []byte(strconv.Itoa(value.(int)))
-		case bool:
-			keys[key.(string)] = []byte(strconv.FormatBool(value.(bool)))
+			keys[prefix] = []byte(strconv.Itoa(v))
+		case int8:
+			keys[prefix] = []byte(strconv.FormatInt(int64(v), 10))
+		case int16:
+			keys[prefix] = []byte(strconv.FormatInt(int64(v), 10))
+		case int32:
+			keys[prefix] = []byte(strconv.FormatInt(int64(v), 10))
+		case int64:
+			keys[prefix] = []byte(strconv.FormatInt(v, 10))
+		case uint:
+			keys[prefix] = []byte(strconv.FormatUint(uint64(v), 10))
+		case uint8:
+			keys[prefix] = []byte(strconv.FormatUint(uint64(v), 10))
+		case uint16:
+			keys[prefix] = []byte(strconv.FormatUint(uint64(v), 10))
+		case uint32:
+			keys[prefix] = []byte(strconv.FormatUint(uint64(v), 10))
+		case uint64:
+			keys[prefix] = []byte(strconv.FormatUint(v, 10))
+		case float32:
+			keys[prefix] = []byte(strconv.FormatFloat(float64(v), 'f', 2, 32))
 		case float64:
-			keys[key.(string)] = []byte(strconv.FormatFloat(value.(float64), 'f', 2, 64))
+			keys[prefix] = []byte(strconv.FormatFloat(v, 'f', 2, 64))
+		case bool:
+			keys[prefix] = []byte(strconv.FormatBool(v))
+
 		case map[interface{}]interface{}:
-			for k, v := range entriesToKV(value.(map[interface{}]interface{})) {
-				keys[filepath.Join(key.(string), k)] = v
+			for k, child := range v {
+				key := fmt.Sprint(k)
+				if prefix == "" {
+					walk(key, child)
+				} else {
+					walk(filepath.Join(prefix, key), child)
+				}
 			}
+
+		case map[string]interface{}:
+			for k, child := range v {
+				if prefix == "" {
+					walk(k, child)
+				} else {
+					walk(filepath.Join(prefix, k), child)
+				}
+			}
+
 		case []interface{}:
-			for index, item := range value.([]interface{}) {
-				indexKey := filepath.Join(key.(string), strconv.Itoa(index))
-				switch item.(type) {
-				case string:
-					keys[indexKey] = []byte(item.(string))
-				case int:
-					keys[indexKey] = []byte(strconv.Itoa(item.(int)))
-				case bool:
-					keys[indexKey] = []byte(strconv.FormatBool(item.(bool)))
-				case float64:
-					keys[indexKey] = []byte(strconv.FormatFloat(item.(float64), 'f', 2, 64))
-				case map[interface{}]interface{}:
-					for k, v := range entriesToKV(item.(map[interface{}]interface{})) {
-						keys[filepath.Join(indexKey, k)] = v
-					}
+			for i, child := range v {
+				idx := strconv.Itoa(i)
+				if prefix == "" {
+					walk(idx, child)
+				} else {
+					walk(filepath.Join(prefix, idx), child)
 				}
 			}
 		}
 	}
+
+	for key, value := range node {
+		walk(fmt.Sprint(key), value)
+	}
+
 	return keys
 }

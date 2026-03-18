@@ -22,8 +22,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Gill80/git2consul-sync/config/mock"
-	"github.com/Gill80/git2consul-sync/repository/mocks"
+	"github.com/Gill80/git2consul-sync/internal/config/config/mock"
+	"github.com/Gill80/git2consul-sync/internal/git/repository/mocks"
 	"github.com/apex/log"
 	"github.com/apex/log/handlers/discard"
 	git "github.com/go-git/go-git/v5"

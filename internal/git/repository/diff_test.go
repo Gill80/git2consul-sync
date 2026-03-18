@@ -21,8 +21,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Gill80/git2consul-sync/config/mock"
-	"github.com/Gill80/git2consul-sync/repository/mocks"
+	"github.com/Gill80/git2consul-sync/internal/config/config/mock"
+	"github.com/Gill80/git2consul-sync/internal/git/repository/mocks"
 	git "github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/utils/merkletrie"
 	"github.com/stretchr/testify/assert"

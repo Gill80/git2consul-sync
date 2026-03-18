@@ -17,7 +17,7 @@ limitations under the License.
 package kv
 
 import (
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 	"github.com/hashicorp/consul/api"
 )
 

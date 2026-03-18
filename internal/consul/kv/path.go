@@ -21,7 +21,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 )
 
 // Status codes for path formatting

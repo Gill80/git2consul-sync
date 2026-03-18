@@ -19,7 +19,7 @@ package kv
 import (
 	"fmt"
 
-	"github.com/Gill80/git2consul-sync/config"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
 	"github.com/apex/log"
 	"github.com/hashicorp/consul/api"
 )

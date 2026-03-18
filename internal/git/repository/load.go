@@ -19,7 +19,7 @@ package repository
 import (
 	"fmt"
 
-	"github.com/Gill80/git2consul-sync/config"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
 	"github.com/apex/log"
 )
 

@@ -19,8 +19,8 @@ package watch
 import (
 	"sync"
 
-	"github.com/Gill80/git2consul-sync/config"
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 	"github.com/apex/log"
 )
 

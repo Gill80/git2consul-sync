@@ -20,10 +20,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Gill80/git2consul-sync/config"
-	"github.com/Gill80/git2consul-sync/kv"
-	"github.com/Gill80/git2consul-sync/repository"
-	"github.com/Gill80/git2consul-sync/watcher"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
+	"github.com/Gill80/git2consul-sync/internal/consul/kv"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
+	"github.com/Gill80/git2consul-sync/internal/webhook/watcher"
 	"github.com/apex/log"
 )
 

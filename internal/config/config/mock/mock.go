@@ -21,7 +21,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/Gill80/git2consul-sync/config"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
 )
 
 // RepoConfig returns a mock Repo config object

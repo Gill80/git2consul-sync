@@ -21,9 +21,9 @@ import (
 	"path"
 	"testing"
 
-	"github.com/Gill80/git2consul-sync/config"
-	"github.com/Gill80/git2consul-sync/kv/mocks"
-	"github.com/Gill80/git2consul-sync/repository"
+	"github.com/Gill80/git2consul-sync/internal/config/config"
+	"github.com/Gill80/git2consul-sync/internal/consul/kv/mocks"
+	"github.com/Gill80/git2consul-sync/internal/git/repository"
 	"github.com/apex/log"
 	"github.com/hashicorp/consul/api"
 	"github.com/stretchr/testify/assert"
