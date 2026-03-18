@@ -44,7 +44,10 @@ git2consul-sync -config configs/config.example.yaml -once
 
 Original license notices are preserved.
 
-## Development status
+## Roadmap
 
-This branch focuses on post-migration cleanup and package flattening
-while preserving the historical behavior validated by the current test suite.
+- real dry-run with change summary
+- health endpoints
+- basic sync metrics
+- webhook hardening
+

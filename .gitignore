@@ -4,3 +4,11 @@ git2consul
 .idea
 *.swp
 .vscode
+
+# Local build artifacts
+/bin/
+/dist/
+/git2consul-sync
+*.test
+*.out
+.DS_Store
