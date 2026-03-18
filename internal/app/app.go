@@ -9,14 +9,14 @@ import (
 
 type Options struct {
 	Logger *slog.Logger
-	Config *config.FileConfig
+	Config *config.Config
 	Once   bool
 	DryRun bool
 }
 
 type App struct {
 	logger *slog.Logger
-	config *config.FileConfig
+	config *config.Config
 	once   bool
 	dryRun bool
 }
@@ -30,7 +30,7 @@ func New(opts Options) *App {
 	}
 }
 
-func LoadConfig(path string) (*config.FileConfig, error) {
+func LoadConfig(path string) (*config.Config, error) {
 	return config.Load(path)
 }
 

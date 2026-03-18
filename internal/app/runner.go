@@ -40,7 +40,7 @@ type Runner struct {
 
 	once bool
 
-	kvHandler kv.Handler
+	kvHandler consul.Handler
 
 	watcher *watch.Watcher
 }
@@ -63,7 +63,7 @@ func NewRunner(config *config.Config, once bool) (*Runner, error) {
 	watcher := watch.New(reposI, config.HookSvr, once)
 
 	// Create the handler
-	handler, err := kv.New(config.Consul)
+	handler, err := consul.New(config.Consul)
 	if err != nil {
 		return nil, err
 	}
@@ -95,7 +95,7 @@ func (r *Runner) Start() {
 			var err error
 			for ok := true; ok && retry < 3; retry++ {
 				err = r.kvHandler.HandleUpdate(repo)
-				_, ok = err.(*kv.TransactionIntegrityError)
+				_, ok = err.(*consul.TransactionIntegrityError)
 				time.Sleep(1000 * time.Millisecond)
 			}
 			if err != nil {
