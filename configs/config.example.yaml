@@ -1,0 +1,27 @@
+local_store: /var/lib/git2consul-sync
+
+webhook:
+  address: 0.0.0.0
+  port: 9000
+
+repos:
+  - name: example
+    url: https://github.com/example/config-repo.git
+    branches:
+      - main
+    source_root: config
+    expand_keys: true
+    skip_branch_name: false
+    skip_repo_name: false
+    mount_point: apps/example
+    credentials:
+      username: ""
+      password: ""
+      private_key:
+        pk_key: ""
+        pk_username: git
+        pk_password: ""
+    hooks:
+      type: polling
+      interval: 60
+      url: ""

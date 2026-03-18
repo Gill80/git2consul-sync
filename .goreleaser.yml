@@ -1,27 +1,36 @@
----
-project_name: git2consul
-env:
-  - CGO_ENABLED=0
+version: 2
+
+project_name: git2consul-sync
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
 builds:
-  - ldflags:
-    - "-X {{.Env.VERSION_PKG}}.Branch={{.Env.BRANCH}}"
-    - "-X {{.Env.VERSION_PKG}}.BuildDate={{.Env.DATE}}"
-    - "-X {{.Env.VERSION_PKG}}.GitSHA1={{.Env.COMMIT}}"
+  - id: git2consul-sync
+    main: ./cmd/git2consul-sync
+    binary: git2consul-sync
+    env:
+      - CGO_ENABLED=0
     goos:
-      - darwin
       - linux
+      - darwin
     goarch:
       - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/Gill80/git2consul-sync/internal/version.Branch={{ .Branch }}
+      - -X github.com/Gill80/git2consul-sync/internal/version.BuildDate={{ .Date }}
+      - -X github.com/Gill80/git2consul-sync/internal/version.GitSHA1={{ .Commit }}
+
 archives:
-- replacements:
-    darwin: Darwin
-    linux: Linux
-    windows: Windows
-    386: i386
-    amd64: x86_64
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
 checksum:
-  name_template: 'checksums.txt'
-snapshot:
-  name_template: "{{.Tag}}-next"
+  name_template: checksums.txt
+
 changelog:
-  skip: false
+  use: github
