@@ -39,8 +39,3 @@ build-verbose:
 .PHONY: test-verbose
 test-verbose:
 	go test -v ./...
-
-.PHONY: list-packages
-list-packages:
-	go list ./...
-
