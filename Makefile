@@ -31,3 +31,16 @@ tidy:
 .PHONY: clean
 clean:
 	rm -rf bin dist
+
+.PHONY: build-verbose
+build-verbose:
+	go build -v ./...
+
+.PHONY: test-verbose
+test-verbose:
+	go test -v ./...
+
+.PHONY: list-packages
+list-packages:
+	go list ./...
+

@@ -43,3 +43,17 @@ git2consul-sync -config configs/config.example.yaml -once
 ## License
 
 Original license notices are preserved.
+
+## Migration branch notes
+
+The `restore-runtime` branch is a transitional branch intended to reconnect
+legacy runtime logic into the new `cmd/` + `internal/` layout.
+
+Recommended validation steps:
+
+```bash
+go test ./...
+go build ./...
+make list-packages
+```
+
